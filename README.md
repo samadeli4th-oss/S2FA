@@ -17,6 +17,7 @@ A clean, offline-first RFC 6238 TOTP authenticator for **Android** and **Wear OS
   - **Show Account Name First** toggle to swap primary/secondary card titles.
   - **System / Light / Dark** appearance selector.
 - **Encrypted Local Storage:** Secrets and preferences are stored using `EncryptedSharedPreferences` backed by Android Keystore.
+- **Zero Internet Access:** Neither APK requests `INTERNET`, `ACCESS_NETWORK_STATE`, or `ACCESS_WIFI_STATE` (explicitly stripped via `tools:node="remove"` and verified with `aapt2` on every release).
 
 ### Wear OS (`:wear`)
 - **Offline Multi-Account Storage:** Selected accounts and their display order sync via Google's Wearable Data Layer API and persist locally so the watch generates codes without a live phone connection.

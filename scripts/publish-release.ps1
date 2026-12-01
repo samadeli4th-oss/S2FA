@@ -76,6 +76,38 @@ try {
         throw "Expected APKs not found after build."
     }
 
+    # Verify neither APK requests any internet or network permission
+    $sdkRoot = $env:ANDROID_HOME
+    if (-not $sdkRoot -and (Test-Path (Join-Path $RootDir "local.properties"))) {
+        $sdkLine = Get-Content (Join-Path $RootDir "local.properties") | Where-Object { $_ -match '^sdk\.dir=' } | Select-Object -First 1
+        if ($sdkLine) {
+            $sdkRoot = ($sdkLine -replace '^sdk\.dir=', '').Replace('\:', ':').Replace('\\', '\').Trim()
+        }
+    }
+    if (-not $sdkRoot) {
+        $sdkRoot = Join-Path $env:LOCALAPPDATA "Android\Sdk"
+    }
+    $aapt2 = Get-ChildItem (Join-Path $sdkRoot "build-tools") -Directory -ErrorAction SilentlyContinue |
+        Sort-Object Name -Descending |
+        ForEach-Object { Join-Path $_.FullName "aapt2.exe" } |
+        Where-Object { Test-Path $_ } |
+        Select-Object -First 1
+    if (-not $aapt2) {
+        throw "aapt2.exe not found under $sdkRoot\build-tools"
+    }
+
+    foreach ($apk in @($mobileApk, $wearApk)) {
+        $perms = & $aapt2 dump permissions $apk
+        if ($LASTEXITCODE -ne 0) {
+            throw "Failed to inspect permissions for $apk"
+        }
+        $banned = $perms | Where-Object { $_ -match 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE|ACCESS_WIFI_STATE)' }
+        if ($banned) {
+            throw "Banned network permission detected in ${apk}: $($banned -join '; ')"
+        }
+    }
+    Write-Host "Verified zero internet/network permissions in both APKs."
+
     $assetDir = Join-Path $RootDir "build\release-assets"
     New-Item -ItemType Directory -Force -Path $assetDir | Out-Null
     $mobileAsset = Join-Path $assetDir "s2fa-mobile.apk"
