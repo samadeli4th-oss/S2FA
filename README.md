@@ -1,8 +1,14 @@
-# S2FA
+<p align="center">
+  <img src="./shield-totp-icon.svg" alt="S2FA Logo" width="120" />
+</p>
 
-[![Download Android APK](https://img.shields.io/badge/Download-Android_APK-ED1C24?style=for-the-badge&logo=android&logoColor=white)](https://github.com/samadeli4th-oss/S2FA/releases/latest/download/s2fa-mobile.apk)
-[![Download Wear OS APK](https://img.shields.io/badge/Download-Wear_OS_APK-111827?style=for-the-badge&logo=wearos&logoColor=white)](https://github.com/samadeli4th-oss/S2FA/releases/latest/download/s2fa-wear.apk)
-[![All Releases](https://img.shields.io/badge/Releases-All_Versions-22C55E?style=for-the-badge&logo=github&logoColor=white)](https://github.com/samadeli4th-oss/S2FA/releases)
+<h1 align="center">S2FA</h1>
+
+<p align="center">
+  <a href="https://github.com/samadeli4th-oss/S2FA/releases/latest/download/s2fa-mobile.apk"><img src="https://img.shields.io/badge/Download-Android_APK-ED1C24?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK" /></a>
+  <a href="https://github.com/samadeli4th-oss/S2FA/releases/latest/download/s2fa-wear.apk"><img src="https://img.shields.io/badge/Download-Wear_OS_APK-111827?style=for-the-badge&logo=wearos&logoColor=white" alt="Download Wear OS APK" /></a>
+  <a href="https://github.com/samadeli4th-oss/S2FA/releases"><img src="https://img.shields.io/badge/Releases-All_Versions-22C55E?style=for-the-badge&logo=github&logoColor=white" alt="All Releases" /></a>
+</p>
 
 A clean, offline-first RFC 6238 TOTP authenticator for **Android** and **Wear OS**, built with Kotlin and Jetpack Compose using the **Ubuntu Condensed** font family.
 
