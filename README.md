@@ -1,5 +1,9 @@
 # S2FA
 
+[![Download Android APK](https://img.shields.io/badge/Download-Android_APK-ED1C24?style=for-the-badge&logo=android&logoColor=white)](https://github.com/samadeli4th-oss/S2FA/releases/latest/download/s2fa-mobile.apk)
+[![Download Wear OS APK](https://img.shields.io/badge/Download-Wear_OS_APK-111827?style=for-the-badge&logo=wearos&logoColor=white)](https://github.com/samadeli4th-oss/S2FA/releases/latest/download/s2fa-wear.apk)
+[![All Releases](https://img.shields.io/badge/Releases-All_Versions-22C55E?style=for-the-badge&logo=github&logoColor=white)](https://github.com/samadeli4th-oss/S2FA/releases)
+
 A clean, offline-first RFC 6238 TOTP authenticator for **Android** and **Wear OS**, built with Kotlin and Jetpack Compose using the **Ubuntu Condensed** font family.
 
 ## Features
@@ -36,4 +40,13 @@ A clean, offline-first RFC 6238 TOTP authenticator for **Android** and **Wear OS
 # Install on connected phone and watch
 adb -s <phone-serial> install -r mobile\build\outputs\apk\debug\mobile-debug.apk
 adb -s <watch-serial> install -r wear\build\outputs\apk\debug\wear-debug.apk
+```
+
+## Publishing Updates
+
+Every update creates a new versioned GitHub Release (`s2fa-mobile.apk` + `s2fa-wear.apk`) while keeping all previous versions in [Releases](https://github.com/samadeli4th-oss/S2FA/releases):
+
+```powershell
+# Bump patch version (e.g. 1.0.0 -> 1.0.1), test, build both APKs, push main, and create a new release
+.\scripts\publish-release.ps1 -Bump patch -Notes "Summary of changes"
 ```
