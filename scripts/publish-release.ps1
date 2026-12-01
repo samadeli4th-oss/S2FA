@@ -101,12 +101,12 @@ try {
         if ($LASTEXITCODE -ne 0) {
             throw "Failed to inspect permissions for $apk"
         }
-        $banned = $perms | Where-Object { $_ -match 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE|ACCESS_WIFI_STATE)' }
+        $banned = $perms | Where-Object { $_ -match 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE|ACCESS_WIFI_STATE|POST_NOTIFICATIONS)' }
         if ($banned) {
-            throw "Banned network permission detected in ${apk}: $($banned -join '; ')"
+            throw "Banned network/notification permission detected in ${apk}: $($banned -join '; ')"
         }
     }
-    Write-Host "Verified zero internet/network permissions in both APKs."
+    Write-Host "Verified zero internet/network/notification permissions in both APKs."
 
     $assetDir = Join-Path $RootDir "build\release-assets"
     New-Item -ItemType Directory -Force -Path $assetDir | Out-Null
