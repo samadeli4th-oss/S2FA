@@ -48,5 +48,5 @@ Every update creates a new versioned GitHub Release (`s2fa-mobile.apk` + `s2fa-w
 
 ```powershell
 # Bump patch version (e.g. 1.0.0 -> 1.0.1), test, build both APKs, push main, and create a new release
-.\scripts\publish-release.ps1 -Bump patch -Notes "Summary of changes"
+powershell -ExecutionPolicy Bypass -File .\scripts\publish-release.ps1 -Bump patch -Notes "Summary of changes"
 ```
